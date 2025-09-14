@@ -16,6 +16,12 @@ const CartConfirmation: React.FC<CartConfirmationProps> = ({
     return new Intl.NumberFormat('fa-IR').format(price);
   };
 
+  const getVendorUrl = (vendorName: string) => {
+    // Assuming vendorName is the unique English name/slug of the booth
+    // as per Basalam's URL structure
+    return `https://basalam.com/${vendorName}`;
+  }
+  
   if (!isOpen || !confirmationData) return null;
 
   return (
@@ -87,7 +93,9 @@ const CartConfirmation: React.FC<CartConfirmationProps> = ({
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h4 className="text-xl font-semibold text-orange-800 mb-2">
-                          {vendor.vendor_name}
+                          <a href={getVendorUrl(vendor.vendor_name)} target="_blank" rel="noopener noreferrer" className="text-orange-800 hover:text-orange-900 underline">
+                            {vendor.vendor_name}
+                          </a>
                         </h4>
                         <p className="text-orange-700 mb-2">
                           این فروشنده {vendor.matched_products_count} محصول از لیست شما را دارد
@@ -106,7 +114,7 @@ const CartConfirmation: React.FC<CartConfirmationProps> = ({
                             <div className="flex-grow">
                               <h6 className="font-medium text-gray-900 mb-2">{product.name}</h6>
                               <div className="text-sm text-gray-600 space-y-1">
-                                <p>قیمت: {formatPrice(product.price)} تومان</p>
+                                <p>قیمت: {formatPrice(product.price)} ریال</p>
                                 <p>شناسه محصول اصلی شما: {product.original_product_id}</p>
                               </div>
                             </div>

@@ -86,7 +86,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
             <span className="text-xl font-bold text-gray-900">
-              {formatPrice(product.price)} تومان
+              {formatPrice(product.price)} ریال
             </span>
             {product.stock > 0 && (
               <span className="text-xs text-gray-500">
